@@ -1,0 +1,3 @@
+[submodule "vendor/tuiaux-themes"]
+	path = vendor/tuiaux-themes
+	url = https://github.com/satisfies-labs/tuiaux-themes.git
