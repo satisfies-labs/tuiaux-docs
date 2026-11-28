@@ -1,0 +1,30 @@
+---
+title: Add a provider
+description: How a CI service becomes a tuiaux provider.
+sidebar:
+  order: 2
+---
+
+import { Steps } from "@astrojs/starlight/components"
+
+A provider turns a CI's API into tuiaux's domain model. It knows nothing about the UI and never imports another provider. The CI is assumed to be the code host.
+
+A REST provider is mostly declarations: the shared client handles the token, the HTTP call, the mapping of HTTP statuses to errors, and decoding.
+
+<Steps>
+
+1. **Describe the payloads** in `src/providers/<name>/api.ts`: `Schema` definitions for the fields you use, nothing more.
+
+2. **Map them** in `src/providers/<name>/map.ts`: pure functions from payload to `Run` and `Job`. Unknown states map to `idle`, never throw.
+
+3. **Declare the module** in `src/providers/<name>/index.ts`: `matchRemote`, the CLI that gives the token, `capabilities`, `listRuns` and `listJobs`.
+
+4. **Register it**: add the kind to `ProviderKind` in `src/domain/refs.ts` and one line to `src/providers/registry.ts`.
+
+5. **Test it** in `tests/providers/<name>.test.ts`, with hand-written fixtures in `tests/fixtures/<name>/`. No network, ever.
+
+6. **Document it**: the authentication table in the README and on this site.
+
+</Steps>
+
+The full guide, with code, is [docs/providers.md](https://github.com/satisfies-labs/tuiaux/blob/main/docs/providers.md).
