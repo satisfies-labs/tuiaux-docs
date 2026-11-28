@@ -1,0 +1,71 @@
+---
+title: Create a theme
+description: Write a theme file, use it locally and share it in the catalog.
+sidebar:
+  order: 3
+---
+
+import { Steps } from "@astrojs/starlight/components"
+
+A theme is one TOML file. Its id is the file name: lowercase letters, digits and dashes.
+
+```toml title="~/.config/tuiaux/themes/solarized-dark.toml"
+name = "Solarized Dark"   # shown in the theme picker
+author = "your-github-handle"
+variant = "dark"          # "dark", "light", or "auto" if it follows the terminal
+
+[colors]                  # all 11 are required
+bg = "#002b36"
+surface = "#073642"
+selection = "#0a4552"
+line = "#586e75"
+text = "#eee8d5"
+muted = "#93a1a1"
+accent = "#268bd2"
+success = "#859900"
+running = "#b58900"
+failure = "#dc322f"
+idle = "#657b83"
+```
+
+## Tokens
+
+| Token       | Used for                         |
+| ----------- | -------------------------------- |
+| `bg`        | background                       |
+| `surface`   | header, dialogs, inputs          |
+| `selection` | selected row                     |
+| `line`      | borders, separators              |
+| `text`      | main text                        |
+| `muted`     | secondary text                   |
+| `accent`    | focus, keys, links               |
+| `success`   | <span class="dot success">●</span> success |
+| `running`   | <span class="dot running">◌</span> running |
+| `failure`   | <span class="dot failure">●</span> failure |
+| `idle`      | <span class="dot idle">○</span> idle, skipped, cancelled |
+
+Every key is required and unknown keys are errors. An invalid file is listed in a dialog at startup and skipped; tuiaux still opens.
+
+## Use it locally
+
+Put the file in `~/.config/tuiaux/themes/` (or `$XDG_CONFIG_HOME/tuiaux/themes/`), start tuiaux and pick it with <kbd>Ctrl</kbd> <kbd>K</kbd> → **Change theme…**. A file named like a catalog theme replaces it.
+
+Check that the four status colors are easy to tell apart and that `muted` text stays readable.
+
+## Share it
+
+<Steps>
+
+1. Fork [satisfies-labs/tuiaux-themes](https://github.com/satisfies-labs/tuiaux-themes) and add `themes/<id>.toml`.
+
+2. Run the same check as CI, from a tuiaux checkout:
+
+   ```sh
+   bun run themes check <path-to-tuiaux-themes>/themes
+   ```
+
+3. Open a pull request with one theme and a screenshot. If the palette comes from an existing theme, credit its author.
+
+</Steps>
+
+Merged themes ship with the next tuiaux release, and show up in the [gallery](/tuiaux-docs/themes/gallery/).

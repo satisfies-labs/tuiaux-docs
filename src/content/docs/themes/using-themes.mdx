@@ -1,0 +1,34 @@
+---
+title: Using themes
+description: Pick a theme live, set it in the config, or override single colors.
+sidebar:
+  order: 2
+---
+
+By default tuiaux uses the **terminal** theme: it inherits your terminal's colors, so it looks at home in any setup.
+
+## Pick one live
+
+Press <kbd>Ctrl</kbd> <kbd>K</kbd> and choose **Change theme…**. Themes preview as you move, <kbd>⏎</kbd> keeps one, <kbd>esc</kbd> puts the old one back. Your pick is remembered.
+
+## Set it in the config
+
+```toml
+# ~/.config/tuiaux/config.toml
+[theme]
+name = "tokyo-night"
+```
+
+Which theme shows: a theme picked in the palette since `theme.name` last changed; otherwise `theme.name`; otherwise `terminal`. Editing `theme.name` therefore wins over an older pick.
+
+## Override single colors
+
+`[theme.colors]` applies on top of the active theme, token by token:
+
+```toml
+[theme.colors]
+success = "#9ece6a"
+failure = "ansi:1"
+```
+
+A color is `"#rrggbb"`, `"default"` (the terminal's own foreground or background) or `"ansi:0"` to `"ansi:15"` (the terminal's palette). The tokens are listed in [Create a theme](/tuiaux-docs/themes/create-a-theme/#tokens).
