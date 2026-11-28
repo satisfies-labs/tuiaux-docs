@@ -1,0 +1,28 @@
+---
+title: Files and logs
+description: Where tuiaux reads and writes, and how to get debug logs.
+sidebar:
+  order: 2
+---
+
+| Path                                      | What                                     |
+| ----------------------------------------- | ---------------------------------------- |
+| `$XDG_CONFIG_HOME/tuiaux/config.toml`     | Your configuration, read only            |
+| `$XDG_CONFIG_HOME/tuiaux/themes/*.toml`   | Your themes, read only                   |
+| `$XDG_STATE_HOME/tuiaux/repos.json`       | Remembered repos                         |
+| `$XDG_STATE_HOME/tuiaux/preferences.json` | Theme picked in the palette              |
+| `$XDG_STATE_HOME/tuiaux/tuiaux.log`       | Logs                                     |
+| `$XDG_CACHE_HOME/tuiaux/runs/*.json`      | Last known runs per repo, safe to delete |
+
+Defaults: `~/.config`, `~/.local/state` and `~/.cache`. Tokens are never written anywhere.
+
+## Debug logs
+
+tuiaux never prints while it runs: it logs to `tuiaux.log`. For more detail:
+
+```sh
+TUIAUX_LOG=Debug tuiaux
+tail -f ~/.local/state/tuiaux/tuiaux.log
+```
+
+Levels: `Debug`, `Info` (default), `Warn`, `Error`.
