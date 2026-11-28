@@ -1,0 +1,27 @@
+[
+  [
+    ["running", "◌"],
+    ["", " "],
+    ["text", "portfolio"],
+    ["muted", " · CI #412 · main"],
+    ["", "      "],
+    ["muted", "1:42"]
+  ],
+  [],
+  [
+    ["running", "██████████████████"],
+    ["line", "░░░░░░░░░░░░░"],
+    ["muted", "  58%"]
+  ],
+  [],
+  [
+    ["success", "●"],
+    ["muted", " install "],
+    ["success", "●"],
+    ["muted", " lint "],
+    ["running", "◌"],
+    ["muted", " test "],
+    ["failure", "●"],
+    ["muted", " e2e"]
+  ]
+]

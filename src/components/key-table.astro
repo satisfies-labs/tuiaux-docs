@@ -1,0 +1,36 @@
+---
+interface Props {
+  readonly keys: ReadonlyArray<readonly [ReadonlyArray<string>, string]>
+}
+
+const { keys } = Astro.props
+---
+
+<table class="keys">
+  <thead>
+    <tr><th scope="col">Key</th><th scope="col">Action</th></tr>
+  </thead>
+  <tbody>
+    {
+      keys.map(([bindings, action]) => (
+        <tr>
+          <td>
+            {bindings.map((binding, index) => (
+              <>
+                {index > 0 && " "}
+                <kbd>{binding}</kbd>
+              </>
+            ))}
+          </td>
+          <td>{action}</td>
+        </tr>
+      ))
+    }
+  </tbody>
+</table>
+
+<style>
+  .keys td:first-child {
+    white-space: nowrap;
+  }
+</style>

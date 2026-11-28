@@ -1,0 +1,141 @@
+---
+import dashboard from "../data/dashboard.json"
+
+interface Props {
+  /** Inline `--t-*` variables; omitted, the frame follows the site's brand colors. */
+  readonly style?: string | undefined
+  readonly label?: string
+  /** Lines of `[token, text]` segments; token "" is plain text. */
+  readonly rows?: ReadonlyArray<ReadonlyArray<ReadonlyArray<string>>>
+  readonly title?: string
+}
+
+const {
+  style,
+  label = "tuiaux dashboard: repos on the left, runs and jobs of the selected repo on the right",
+  rows = dashboard,
+  title = "tuiaux — ~/dev/portfolio",
+} = Astro.props
+
+const columns = Math.max(
+  ...rows.map(row => row.reduce((width, [, text = ""]) => width + text.length, 0)),
+)
+---
+
+<figure class="terminal not-content" style={style}>
+  <div class="chrome" aria-hidden="true">
+    <span></span><span></span><span></span>
+    <p>{title}</p>
+  </div>
+  <div
+    class="screen"
+    role="img"
+    aria-label={label}
+    style={`--columns:${columns}`}
+  >
+    <div class="grid" aria-hidden="true">
+      {
+        rows.map(row => (
+          <div class="row">
+            {row.length === 0
+              ? " "
+              : row.map(([token, text]) =>
+                  token === "" ? text : <span class={token}>{text}</span>,
+                )}
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</figure>
+
+<style>
+  .terminal {
+    --t-bg: var(--sl-color-black);
+    --t-surface: var(--tx-surface);
+    --t-selection: var(--tx-selection);
+    --t-line: var(--tx-line);
+    --t-text: var(--sl-color-white);
+    --t-muted: var(--tx-muted);
+    --t-accent: var(--tx-success);
+    --t-success: var(--tx-success);
+    --t-running: var(--tx-running);
+    --t-failure: var(--tx-failure);
+    --t-idle: var(--tx-idle);
+
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid var(--tx-line);
+    border-radius: 0.625rem;
+    background: var(--t-bg);
+    color: var(--t-text);
+    transition:
+      background-color 160ms ease-out,
+      color 160ms ease-out;
+  }
+
+  .chrome {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px solid var(--t-line);
+    background: var(--t-surface);
+  }
+
+  .chrome span {
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 50%;
+    background: var(--t-line);
+  }
+
+  .chrome p {
+    flex: 1;
+    margin: 0 2.25rem 0 0;
+    color: var(--t-muted);
+    font-size: 0.75rem;
+    text-align: center;
+  }
+
+  /* Wide content scrolls inside its frame, never the page. */
+  .screen {
+    container-type: inline-size;
+    overflow-x: auto;
+    padding: 0.75rem;
+  }
+
+  .grid {
+    width: max-content;
+    margin-inline: auto;
+    font-family: var(--sl-font-mono);
+    /* A mono glyph is ~0.6em wide: fit every column in the frame, between 9px and 14px. */
+    font-size: clamp(0.5625rem, 100cqi / (var(--columns) * 0.62), 0.875rem);
+    line-height: 1.3;
+  }
+
+  .row {
+    white-space: pre;
+  }
+
+  .grid span {
+    transition: color 160ms ease-out;
+  }
+
+  .text { color: var(--t-text); }
+  .muted { color: var(--t-muted); }
+  .line { color: var(--t-line); }
+  .accent { color: var(--t-accent); }
+  .success { color: var(--t-success); }
+  .running { color: var(--t-running); }
+  .failure { color: var(--t-failure); }
+  .idle { color: var(--t-idle); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .terminal,
+    .grid span {
+      transition: none;
+    }
+  }
+</style>
