@@ -1,0 +1,37 @@
+---
+title: Polling
+description: How tuiaux keeps the right repos fresh without burning your API quota.
+sidebar:
+  order: 2
+---
+
+Polling every remembered repo all the time would burn through your API quota. tuiaux splits repos in two:
+
+**Hot repos** are polled. A repo is hot when it is:
+
+- the current repo;
+- the repo under the cursor;
+- a repo with an active run (running or queued).
+
+**Cold repos** aren't polled. They show their last known runs, from a local cache, marked with their age.
+
+Hot repos are polled every `refresh.active` seconds while something runs (5 by default), every `refresh.idle` seconds otherwise (30 by default). Responses are cached with ETags, so an unchanged poll is cheap.
+
+```toml
+[refresh]
+active = 5   # 2–300
+idle = 30    # 5–3600
+```
+
+Press <kbd>r</kbd> to poll now.
+
+## When a fetch fails
+
+| Problem                          | What tuiaux does                                 |
+| -------------------------------- | ------------------------------------------------ |
+| Network error, unexpected answer | Retries that repo with a backoff, 10 s up to 5 min |
+| Rate limit                       | Pauses every repo of that host until the reset   |
+| Missing or rejected credentials  | Stops that host until you press <kbd>r</kbd>     |
+| Repo not found                   | Stops that repo; it stays listed with the error  |
+
+Errors on one repo show on its row; errors on a whole host show in the status line.

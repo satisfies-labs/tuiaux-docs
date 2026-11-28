@@ -1,0 +1,16 @@
+---
+title: Remembered repos
+description: Why tuiaux shows your repos from anywhere, and how to forget one.
+sidebar:
+  order: 1
+---
+
+There is no list of repos to configure. tuiaux builds it as you work:
+
+- The **current repo**, the one of the directory you started tuiaux in, is always shown first.
+- A repo becomes **remembered** the first time it returns at least one run.
+- Remembered repos show up wherever you start tuiaux, GitHub and GitLab together.
+
+To **forget** a repo, select it in the dashboard and press <kbd>d</kbd>. tuiaux never forgets one on its own.
+
+The list lives in `~/.local/state/tuiaux/repos.json`.

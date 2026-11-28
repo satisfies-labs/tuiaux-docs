@@ -1,0 +1,42 @@
+---
+title: Glossary
+description: The words tuiaux uses, and what they mean.
+sidebar:
+  order: 3
+---
+
+**Provider**
+: A CI service that is also the code host: GitHub Actions on github.com, GitLab CI on gitlab.com.
+
+**Run**
+: One execution of a pipeline for a commit: a GitHub workflow run or a GitLab pipeline.
+
+**Workflow**
+: The named definition a run comes from.
+
+**Job**
+: A unit of work inside a run. On GitLab, jobs are grouped by **stage**.
+
+**Step**
+: An ordered part of a job (GitHub only).
+
+**Status**
+: success, failure, running, queued, cancelled, skipped or idle.
+
+**Active**
+: A run that is running or queued.
+
+**Settled**
+: The moment an active run reaches a final status.
+
+**Current repo**
+: The repo of the directory tuiaux was started in, always shown first.
+
+**Remembered repo**
+: A repo tuiaux has seen with at least one run, shown again from anywhere until forgotten.
+
+**Hot / cold repo**
+: A repo kept fresh by polling, or one shown from its last known data. See [Polling](/tuiaux-docs/concepts/polling/).
+
+**Theme**
+: A named set of 11 color tokens. The **catalog** is the set of themes bundled in tuiaux; a **user theme** is a file in `~/.config/tuiaux/themes/`.
