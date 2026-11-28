@@ -1,0 +1,47 @@
+---
+title: tuiaux
+description: Your CI pipelines, live in your terminal. GitHub Actions and GitLab CI in one keyboard-driven TUI.
+template: splash
+hero:
+  title: Your CI pipelines, live in your terminal.
+  tagline: GitHub Actions and GitLab CI side by side, in one keyboard-driven TUI. Type <code>tuiaux</code> in any directory.
+  actions:
+    - text: Install tuiaux
+      link: /tuiaux-docs/start/installation/
+      variant: primary
+    - text: View on GitHub
+      link: https://github.com/satisfies-labs/tuiaux
+      variant: minimal
+      icon: github
+---
+
+import ThemeSwitcher from "../../components/theme-switcher.astro"
+
+<ThemeSwitcher />
+
+## What it does
+
+<div class="features">
+
+**Zero setup.** Run `tuiaux` in a repo: it finds the remote and reuses your `gh` / `glab` login. No token to paste anywhere.
+
+**Type it anywhere.** Every repo that showed runs is remembered, so `tuiaux` from any directory shows them all, GitHub and GitLab together.
+
+**Light on your API quota.** Only the repos that matter right now are polled. The rest show their last known state.
+
+**Tells you when it's done.** A bell and a terminal notification when a run fails, or turns green again.
+
+**Your terminal, your colors.** Inherits your terminal's palette by default. Tokyo Night, Catppuccin, Gruvbox, Nord and more are built in.
+
+**Keyboard first.** Everything is one key away, and <kbd>Ctrl</kbd> <kbd>K</kbd> lists every action, repo and run.
+
+</div>
+
+## Install
+
+```sh
+curl -fsSL https://github.com/satisfies-labs/tuiaux/releases/latest/download/tuiaux-$(uname -s | tr A-Z a-z)-$(uname -m | sed 's/x86_64/x64/;s/aarch64/arm64/').tar.gz | tar -xz
+./tuiaux
+```
+
+Linux and macOS, x64 and arm64. Then [log in with `gh` or `glab`](/tuiaux-docs/start/authentication/) and you're done.
