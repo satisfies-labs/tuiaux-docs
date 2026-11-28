@@ -1,0 +1,35 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "semi": false,
+  "singleQuote": false,
+  "arrowParens": "avoid",
+  "trailingComma": "all",
+  "printWidth": 80,
+  "sortImports": {
+    "ignoreCase": false,
+    "customGroups": [
+      {
+        "groupName": "scoped",
+        "elementNamePattern": ["@*", "@*/**"]
+      }
+    ],
+    "groups": [
+      ["builtin", "external"],
+      "scoped",
+      ["parent", "sibling", "index"],
+      "unknown"
+    ]
+  },
+  "sortPackageJson": false,
+  "ignorePatterns": [
+    "node_modules",
+    "dist",
+    ".astro",
+    "vendor",
+    "public",
+    "*.md",
+    "*.mdx",
+    "bun.lock",
+    "docs/superpowers"
+  ]
+}
