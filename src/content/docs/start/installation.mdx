@@ -1,0 +1,57 @@
+---
+title: Installation
+description: Install the tuiaux binary on Linux or macOS.
+sidebar:
+  order: 1
+---
+
+import { Steps, Tabs, TabItem } from "@astrojs/starlight/components"
+
+tuiaux ships as one standalone binary for Linux and macOS, on x64 and arm64. It has no runtime to install.
+
+## Download the binary
+
+<Steps>
+
+1. Download and extract the archive for your platform:
+
+   ```sh
+   curl -fsSL https://github.com/satisfies-labs/tuiaux/releases/latest/download/tuiaux-$(uname -s | tr A-Z a-z)-$(uname -m | sed 's/x86_64/x64/;s/aarch64/arm64/').tar.gz | tar -xz
+   ```
+
+2. Move it somewhere on your `PATH`:
+
+   ```sh
+   mv tuiaux ~/.local/bin/
+   ```
+
+3. Check that it runs:
+
+   ```sh
+   tuiaux --version
+   ```
+
+</Steps>
+
+Every release lists its archives with a `.sha256` file next to each one, on the [releases page](https://github.com/satisfies-labs/tuiaux/releases).
+
+| Platform              | Archive                       |
+| --------------------- | ----------------------------- |
+| macOS, Apple Silicon  | `tuiaux-darwin-arm64.tar.gz`  |
+| macOS, Intel          | `tuiaux-darwin-x64.tar.gz`    |
+| Linux, x64            | `tuiaux-linux-x64.tar.gz`     |
+| Linux, arm64          | `tuiaux-linux-arm64.tar.gz`   |
+
+## Build from source
+
+You need [Bun](https://bun.sh) 1.3 or later.
+
+```sh
+git clone https://github.com/satisfies-labs/tuiaux && cd tuiaux
+bun install
+bun run compile   # standalone binary in dist/
+```
+
+## Next
+
+tuiaux reads CI data with your existing GitHub or GitLab login. [Set up authentication](/tuiaux-docs/start/authentication/).
