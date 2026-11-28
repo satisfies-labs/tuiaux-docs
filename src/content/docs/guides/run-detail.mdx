@@ -1,0 +1,23 @@
+---
+title: Run details
+description: The jobs of a run and the steps of each job.
+sidebar:
+  order: 2
+---
+
+import KeyTable from "../../../components/key-table.astro"
+
+Press <kbd>⏎</kbd> on a run in the dashboard. The run details list its **jobs** on the left and the **steps** of the selected job, each with its status and duration.
+
+While the run is active, its jobs refresh on their own. Once the run has settled, they are fetched once and cached.
+
+<KeyTable
+  keys={[
+    [["↑", "↓"], "Previous or next job, also k and j"],
+    [["w"], "Watch this run"],
+    [["o"], "Open the run in the browser"],
+    [["esc"], "Back to the dashboard, also backspace"],
+  ]}
+/>
+
+GitLab runs show the stage of each job. Steps are GitHub only: GitLab jobs don't expose them.

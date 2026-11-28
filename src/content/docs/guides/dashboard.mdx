@@ -1,0 +1,46 @@
+---
+title: Dashboard
+description: Repos on the left, runs and jobs on the right. Every key of the main view.
+sidebar:
+  order: 1
+---
+
+import KeyTable from "../../../components/key-table.astro"
+import Terminal from "../../../components/terminal.astro"
+
+<Terminal />
+
+The dashboard has three panels: **repos** on the left, then the **runs** of the selected repo and the **jobs** of the selected run. The dot in front of every row is its status:
+
+| Dot                                 | Status                               |
+| ----------------------------------- | ------------------------------------ |
+| <span class="dot success">●</span>  | success                              |
+| <span class="dot running">◌</span>  | running or queued                    |
+| <span class="dot failure">●</span>  | failure                              |
+| <span class="dot idle">○</span>     | idle, skipped or cancelled           |
+
+## Keys
+
+<KeyTable
+  keys={[
+    [["↑", "↓"], "Move, also j and k"],
+    [["tab"], "Switch between repos and runs, also ← → and h l"],
+    [["⏎"], "Open the run details: jobs and their steps"],
+    [["w"], "Watch the run in a compact view"],
+    [["o"], "Open the repo or run in the browser"],
+    [["d"], "Forget a remembered repo, after confirmation"],
+    [["/"], "Filter repos by name"],
+    [["f"], "Show failing repos only"],
+    [["r"], "Refresh now, and retry a stopped host"],
+    [["esc"], "Clear the filter"],
+    [["q"], "Quit"],
+  ]}
+/>
+
+## Filtering
+
+<kbd>/</kbd> opens a filter on repo names. <kbd>f</kbd> keeps only the repos whose last run failed. <kbd>esc</kbd> clears both.
+
+## Freshness
+
+The header shows how long ago the data was fetched. Repos that aren't polled right now show their last known runs with their age, for example `updated 3d ago`. See [how polling works](/tuiaux-docs/concepts/polling/).

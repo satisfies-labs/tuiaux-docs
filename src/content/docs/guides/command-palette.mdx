@@ -1,0 +1,34 @@
+---
+title: Command palette
+description: Every action, remembered repo and recent run behind one key.
+sidebar:
+  order: 4
+---
+
+import KeyTable from "../../../components/key-table.astro"
+
+Press <kbd>Ctrl</kbd> <kbd>K</kbd>, <kbd>:</kbd> or <kbd>?</kbd> anywhere. The palette lists:
+
+- every action of the current view, with its key, so it doubles as contextual help;
+- every remembered repo, to jump to it;
+- recent runs, to open them directly;
+- **Change theme…**, to [preview and pick a theme](/tuiaux-docs/themes/using-themes/);
+- **About tuiaux**, with the version and the path of your config file.
+
+Type to filter, <kbd>⏎</kbd> to run, <kbd>esc</kbd> to close.
+
+## Global keys
+
+These work in every view:
+
+<KeyTable
+  keys={[
+    [["ctrl+k"], "Command palette, also : and ?"],
+    [["1", "2", "3"], "Dashboard, last run, its watch view"],
+    [["[", "]"], "Previous or next tab"],
+    [["r"], "Refresh now"],
+    [["q"], "Quit, also ctrl+c"],
+  ]}
+/>
+
+Keys for actions a provider doesn't support are hidden.
