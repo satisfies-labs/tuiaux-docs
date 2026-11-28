@@ -1,0 +1,61 @@
+---
+import watch from "../data/watch.json"
+import { catalog } from "../lib/catalog"
+import { cssVariables } from "../lib/themes"
+import Terminal from "./terminal.astro"
+---
+
+<ul class="gallery not-content">
+  {
+    catalog.map(theme => (
+      <li id={theme.id}>
+        <Terminal
+          style={cssVariables(theme)}
+          rows={watch}
+          title="tuiaux watch"
+          label={`${theme.name} theme on the tuiaux watch view`}
+        />
+        <div class="meta">
+          <h3>{theme.name}</h3>
+          <p>
+            <code>{theme.id}</code> by {theme.author}, {theme.variant}
+          </p>
+        </div>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+    gap: 1.75rem 1.25rem;
+    margin: 2rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: grid;
+    gap: 0.625rem;
+    scroll-margin-top: calc(var(--sl-nav-height) + 1rem);
+  }
+
+  h3 {
+    margin: 0;
+    color: var(--sl-color-white);
+    font-size: var(--sl-text-base);
+    font-weight: 600;
+  }
+
+  p {
+    margin: 0.125rem 0 0;
+    color: var(--sl-color-gray-3);
+    font-size: var(--sl-text-xs);
+  }
+
+  code {
+    color: var(--sl-color-gray-2);
+  }
+</style>

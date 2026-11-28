@@ -1,0 +1,25 @@
+---
+title: Notifications
+description: A bell and a terminal notification when a run fails or turns green again.
+sidebar:
+  order: 5
+---
+
+When an active run settles, tuiaux can tell you, even if its window is hidden behind others:
+
+- a **terminal notification** (OSC 9; on kitty, its native notification);
+- the **terminal bell**.
+
+By default you hear about failures and recoveries (a run that turns green after a failure):
+
+```toml
+# ~/.config/tuiaux/config.toml
+[notifications]
+enabled = true
+bell = true
+on = ["failure", "recovered"]   # also "success", which includes "recovered"
+```
+
+A notification reads like `CI #412 failed on main`, titled with the repo.
+
+Only runs that settle while tuiaux is open notify: runs that ended while it was closed stay quiet.

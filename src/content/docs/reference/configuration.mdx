@@ -1,0 +1,44 @@
+---
+title: Configuration
+description: Every key of config.toml, with its default.
+sidebar:
+  order: 1
+---
+
+tuiaux reads `$XDG_CONFIG_HOME/tuiaux/config.toml` (by default `~/.config/tuiaux/config.toml`, on macOS too), once, at startup. It creates the file empty when it's missing and never writes to it otherwise.
+
+Every key is optional. An invalid value, an unknown key or a TOML syntax error never stops tuiaux: it uses the default for what's wrong and lists the problems in a dialog when it opens.
+
+| Key                     | Default                   | Description |
+| ----------------------- | ------------------------- | ----------- |
+| `theme.name`            | `"terminal"`              | Theme id, from the catalog or a user theme |
+| `theme.colors.<token>`  | none                      | Per-token override: `#rrggbb`, `default`, `ansi:0` to `ansi:15` |
+| `refresh.active`        | `5`                       | Seconds between polls of a hot repo while a run is active (2–300) |
+| `refresh.idle`          | `30`                      | Seconds between polls of a hot repo when nothing runs (5–3600) |
+| `notifications.enabled` | `true`                    | Notify when a run settles |
+| `notifications.bell`    | `true`                    | Also ring the terminal bell |
+| `notifications.on`      | `["failure","recovered"]` | Which settled runs notify: `failure`, `recovered`, `success` (includes `recovered`) |
+
+## Full example
+
+```toml title="~/.config/tuiaux/config.toml"
+[theme]
+name = "terminal"
+
+[theme.colors]
+# success = "#9ece6a"
+
+[refresh]
+active = 5
+idle = 30
+
+[notifications]
+enabled = true
+bell = true
+on = ["failure", "recovered"]
+```
+
+## What isn't in the config
+
+- **Repos.** tuiaux [remembers](/tuiaux-docs/concepts/remembered-repos/) every repo that showed runs.
+- **Tokens and hosts.** Tokens come from `gh` and `glab`; tuiaux talks to github.com and gitlab.com.

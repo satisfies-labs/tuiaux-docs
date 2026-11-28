@@ -1,0 +1,33 @@
+---
+title: Contributing
+description: Three repos, one project. Where your change goes.
+sidebar:
+  order: 1
+---
+
+tuiaux is open source under the MIT license. Contributions are welcome, new providers especially.
+
+| Repo | What goes there |
+| ---- | --------------- |
+| [satisfies-labs/tuiaux](https://github.com/satisfies-labs/tuiaux) | The app: bugs, features, providers |
+| [satisfies-labs/tuiaux-themes](https://github.com/satisfies-labs/tuiaux-themes) | [Themes](/tuiaux-docs/themes/create-a-theme/), one TOML file each |
+| [satisfies-labs/tuiaux-docs](https://github.com/satisfies-labs/tuiaux-docs) | This site |
+
+## Work on the app
+
+```sh
+git clone https://github.com/satisfies-labs/tuiaux && cd tuiaux
+bun install          # Bun 1.3 or later
+bun run dev          # the TUI, in the current repo
+bun run check        # lint, typecheck and tests: run before every push
+```
+
+Bun, TypeScript strict, [Effect](https://effect.website) v4 and [OpenTUI](https://github.com/anomalyco/opentui) React. Start with [CONTRIBUTING.md](https://github.com/satisfies-labs/tuiaux/blob/main/CONTRIBUTING.md) and [the architecture](https://github.com/satisfies-labs/tuiaux/blob/main/docs/architecture.md).
+
+## Commits
+
+[Conventional Commits](https://www.conventionalcommits.org/): `feat:`, `fix:`, `docs:`, `refactor:`, `test:`, `chore:`, with an optional scope, for example `feat(gitlab): …`. Releases and the changelog are generated from them.
+
+## Edit this site
+
+Every page has an **Edit page** link at the bottom. See the [tuiaux-docs README](https://github.com/satisfies-labs/tuiaux-docs#readme) to run it locally.

@@ -1,0 +1,23 @@
+---
+title: Watch view
+description: A compact view of one run, made for a tmux pane or a corner of your screen.
+sidebar:
+  order: 3
+---
+
+import KeyTable from "../../../components/key-table.astro"
+import Terminal from "../../../components/terminal.astro"
+import watch from "../../../data/watch.json"
+
+<Terminal rows={watch} title="tuiaux watch" label="tuiaux watch view: one run with its progress and jobs" />
+
+Press <kbd>w</kbd> on a run. The watch view shows that run only: its progress, elapsed time and one dot per job. It fits in a few lines, so you can keep it in a small tmux pane while you work.
+
+<KeyTable
+  keys={[
+    [["o"], "Open the run in the browser"],
+    [["esc"], "Back, also backspace"],
+  ]}
+/>
+
+Combine it with [notifications](/tuiaux-docs/guides/notifications/) to know the moment the run settles.

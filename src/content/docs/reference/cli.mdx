@@ -1,0 +1,21 @@
+---
+title: Command line
+description: tuiaux has one command, and it opens the TUI.
+sidebar:
+  order: 3
+---
+
+```sh
+tuiaux             # open the TUI
+tuiaux --version   # print the version
+tuiaux --help      # print usage, also -h
+```
+
+That's all on purpose: tuiaux is interactive only, with no subcommands and no headless mode. Settings live in the [config file](/tuiaux-docs/reference/configuration/).
+
+| Variable          | Effect                                         |
+| ----------------- | ---------------------------------------------- |
+| `TUIAUX_LOG`      | Log level: `Debug`, `Info`, `Warn`, `Error`    |
+| `XDG_CONFIG_HOME` | Where the config and user themes are read      |
+| `XDG_STATE_HOME`  | Where remembered repos and logs are written    |
+| `XDG_CACHE_HOME`  | Where the run cache is written                 |

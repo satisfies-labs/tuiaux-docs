@@ -1,0 +1,264 @@
+/*
+ * Brand tokens (tuiaux/docs/design/BRAND.md) mapped onto Starlight.
+ * Components use --tx-* tokens only; status colors are for statuses only.
+ */
+
+:root {
+  --tx-ink: #0e1116;
+  --tx-surface: #161b22;
+  --tx-selection: #1f2630;
+  --tx-line: #2a313c;
+  --tx-paper: #f5f5f0;
+  --tx-muted: #9aa4b2;
+  --tx-success: #34d399;
+  --tx-running: #fbbf24;
+  --tx-failure: #f87171;
+  --tx-idle: #94a3b8;
+
+  --sl-font: "Geist Mono", var(--sl-font-system-mono);
+  --sl-font-mono: "Geist Mono", var(--sl-font-system-mono);
+  --tx-font-display: "Departure Mono", var(--sl-font-mono);
+
+  --sl-color-white: var(--tx-paper);
+  --sl-color-gray-1: #e6e8eb;
+  --sl-color-gray-2: #c4cad3;
+  --sl-color-gray-3: var(--tx-muted);
+  --sl-color-gray-4: #5b6472;
+  --sl-color-gray-5: var(--tx-line);
+  --sl-color-gray-6: var(--tx-surface);
+  --sl-color-black: var(--tx-ink);
+
+  --sl-color-accent-low: #0f3b2c;
+  --sl-color-accent: var(--tx-success);
+  --sl-color-accent-high: #a7f3d0;
+
+  --sl-color-bg-nav: var(--tx-ink);
+  --sl-color-bg-sidebar: var(--tx-ink);
+  --sl-color-hairline-light: var(--tx-line);
+  --sl-color-hairline: var(--tx-line);
+
+  --sl-text-h1: 2.0625rem; /* 33px: 3 × 11 */
+  --sl-text-h2: 1.375rem; /* 22px: 2 × 11 */
+  --sl-text-h3: 1.125rem;
+  --sl-line-height: 1.7;
+  --sl-content-width: 46rem;
+}
+
+:root[data-theme="light"] {
+  --tx-surface: #ebebe4;
+  --tx-selection: #dcdcd4;
+  --tx-line: #c9c9c0;
+  --tx-muted: #5b6472;
+  --tx-success: #10b981;
+  --tx-running: #d97706;
+  --tx-failure: #dc2626;
+  --tx-idle: #64748b;
+
+  --sl-color-white: var(--tx-ink);
+  --sl-color-gray-1: #1b2029;
+  --sl-color-gray-2: #2f3642;
+  --sl-color-gray-3: var(--tx-muted);
+  --sl-color-gray-4: #8b93a0;
+  --sl-color-gray-5: var(--tx-line);
+  --sl-color-gray-6: var(--tx-surface);
+  --sl-color-gray-7: #efefe9;
+  --sl-color-black: var(--tx-paper);
+
+  /* #047857 on paper: 5.1:1, readable as link text where #10b981 is not. */
+  --sl-color-accent-low: #d1fae5;
+  --sl-color-accent: #047857;
+  --sl-color-accent-high: #065f46;
+
+  --sl-color-bg-nav: var(--tx-paper);
+  --sl-color-bg-sidebar: var(--tx-paper);
+}
+
+@media (min-width: 50em) {
+  :root {
+    --sl-text-h1: 2.75rem; /* 44px: 4 × 11 */
+    --sl-text-h2: 1.375rem;
+    --sl-text-h3: 1.125rem;
+  }
+}
+
+/* Display type: Departure Mono only at multiples of 11 px, so the pixels stay on the grid. */
+.sl-markdown-content h1,
+h1#_top,
+.hero h1 {
+  font-family: var(--tx-font-display);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.sl-markdown-content :is(h2, h3, h4) {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* The status dot is the brand: every h2 carries an idle one. */
+.sl-markdown-content h2:not(:where(.not-content *))::before {
+  content: "○ " / "";
+  color: var(--tx-idle);
+  font-weight: 400;
+}
+
+.sl-markdown-content :not(pre) > code {
+  border: 1px solid var(--tx-line);
+  border-radius: 0.25rem;
+  padding: 0.0625rem 0.3125rem;
+  font-size: 0.875em;
+}
+
+.sl-markdown-content kbd,
+kbd {
+  display: inline-block;
+  min-width: 1.5em;
+  padding: 0 0.375em;
+  border: 1px solid var(--tx-line);
+  border-bottom-width: 2px;
+  border-radius: 0.25rem;
+  background: var(--tx-surface);
+  color: var(--sl-color-white);
+  font-family: var(--sl-font-mono);
+  font-size: 0.8125em;
+  line-height: 1.6;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.sl-markdown-content table {
+  display: table;
+  width: 100%;
+  font-size: var(--sl-text-sm);
+}
+
+.sl-markdown-content :is(th, td) {
+  border-color: var(--tx-line);
+}
+
+.sl-markdown-content th {
+  color: var(--sl-color-white);
+  font-weight: 600;
+}
+
+/* Sidebar: the current page is marked like a selected row in tuiaux. */
+.sidebar-content a[aria-current="page"] {
+  background: var(--tx-selection);
+  color: var(--sl-color-white);
+  font-weight: 600;
+  box-shadow: inset 2px 0 0 var(--sl-color-accent);
+  border-radius: 0 0.25rem 0.25rem 0;
+}
+
+.sidebar-content .group-label .large {
+  color: var(--sl-color-white);
+  font-size: var(--sl-text-sm);
+  font-weight: 600;
+}
+
+:focus-visible {
+  outline: 2px solid var(--sl-color-accent);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--sl-color-accent-low);
+  color: var(--sl-color-white);
+}
+
+/* Starlight's hero, reshaped as a terminal-first landing. */
+[data-has-hero] .hero {
+  grid-template-columns: 1fr;
+  padding-block: 2.5rem 1rem;
+  gap: 1.5rem;
+}
+
+[data-has-hero] .hero h1 {
+  font-size: 2.0625rem;
+  line-height: 1.1;
+}
+
+@media (min-width: 50em) {
+  [data-has-hero] .hero h1 {
+    font-size: 2.75rem;
+    line-height: 1;
+  }
+}
+
+[data-has-hero] .hero .tagline {
+  max-width: 34rem;
+  color: var(--sl-color-gray-2);
+  font-size: var(--sl-text-lg);
+}
+
+[data-has-hero] .hero > img {
+  display: none;
+}
+
+.sl-link-button {
+  border-radius: 0.375rem;
+  font-weight: 600;
+}
+
+.sl-link-button.primary {
+  background: var(--sl-color-accent);
+  border-color: var(--sl-color-accent);
+  color: var(--tx-ink);
+}
+
+:root[data-theme="light"] .sl-link-button.primary {
+  color: var(--tx-paper);
+}
+
+/* Status dots in prose: the dot is never the only signal, a label always follows it. */
+.dot {
+  font-family: var(--sl-font-mono);
+}
+
+.dot.success {
+  color: var(--tx-success);
+}
+.dot.running {
+  color: var(--tx-running);
+}
+.dot.failure {
+  color: var(--tx-failure);
+}
+.dot.idle {
+  color: var(--tx-idle);
+}
+
+/* Home page */
+[data-has-hero] .hero .tagline code {
+  font-size: 0.9em;
+}
+
+.sl-markdown-content .features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1.25rem 2rem;
+}
+
+.sl-markdown-content .features > p {
+  margin: 0;
+  color: var(--sl-color-gray-3);
+  font-size: var(--sl-text-sm);
+}
+
+.sl-markdown-content .features strong {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: var(--sl-color-white);
+  font-size: var(--sl-text-base);
+}
+
+.sl-markdown-content dl dt {
+  color: var(--sl-color-white);
+  font-weight: 600;
+}
+
+.sl-markdown-content dl dd {
+  margin-inline-start: 0;
+  margin-bottom: 0.75rem;
+  color: var(--sl-color-gray-2);
+}

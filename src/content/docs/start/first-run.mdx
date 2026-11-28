@@ -1,0 +1,26 @@
+---
+title: First run
+description: What tuiaux shows the first time you open it, inside and outside a repo.
+sidebar:
+  order: 3
+---
+
+```sh
+cd ~/dev/my-project
+tuiaux
+```
+
+## Inside a repo
+
+tuiaux reads the Git remote, finds the provider (GitHub or GitLab) and shows that repo first. Its runs appear on the right, and the jobs of the selected run below them.
+
+The first time a repo returns at least one run, tuiaux **remembers** it. From then on it appears in the list wherever you start tuiaux.
+
+## Outside a repo
+
+Started anywhere else, tuiaux shows every remembered repo. If nothing is remembered yet, it says so: open it once inside a repo to get started.
+
+## Next
+
+- [The dashboard](/tuiaux-docs/guides/dashboard/), the main view, key by key.
+- [Pick a theme](/tuiaux-docs/themes/gallery/) if your terminal colors don't suit you.

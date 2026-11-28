@@ -1,0 +1,39 @@
+---
+title: Authentication
+description: tuiaux reuses your gh and glab logins and never stores a token.
+sidebar:
+  order: 2
+---
+
+import { Aside } from "@astrojs/starlight/components"
+
+tuiaux never asks you for a token. It asks the official CLIs, `gh` for GitHub and `glab` for GitLab, when it needs one, and keeps it in memory only.
+
+| Host       | Token from    | Log in with        | Scopes                                       |
+| ---------- | ------------- | ------------------ | -------------------------------------------- |
+| github.com | `gh auth token` | `gh auth login`   | `repo`, or fine-grained with _Actions: read_ |
+| gitlab.com | `glab`        | `glab auth login`  | `read_api`                                   |
+
+## GitHub
+
+```sh
+gh auth login
+gh auth status   # check the account and scopes
+```
+
+## GitLab
+
+```sh
+glab auth login
+glab auth status
+```
+
+<Aside type="note" title="Self-hosted hosts">
+GitHub Enterprise and self-hosted GitLab aren't supported yet: tuiaux talks to github.com and gitlab.com only.
+</Aside>
+
+## When something is wrong
+
+A missing or rejected token never crashes tuiaux. The host stops polling and the status line says what to run, for example `gh auth login`. Fix it, then press <kbd>r</kbd> to retry.
+
+Tokens are never written to disk and never logged.

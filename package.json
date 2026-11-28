@@ -1,0 +1,44 @@
+{
+  "name": "tuiaux-docs",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Documentation website for tuiaux, the TUI for GitHub Actions and GitLab CI.",
+  "license": "MIT",
+  "author": {
+    "name": "Satisfies Labs",
+    "url": "https://github.com/satisfies-labs"
+  },
+  "homepage": "https://satisfies-labs.github.io/tuiaux-docs/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/satisfies-labs/tuiaux-docs.git"
+  },
+  "type": "module",
+  "engines": {
+    "bun": ">=1.3.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "bun test",
+    "typecheck": "astro check",
+    "lint": "oxlint --deny-warnings src tests scripts astro.config.mjs && oxfmt --check",
+    "format": "oxfmt",
+    "check": "bun run lint && bun run typecheck && bun run test && bun run build && bun run links",
+    "links": "bun run scripts/check-links.ts"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "0.43.2",
+    "astro": "7.4.13",
+    "geist": "1.9.2",
+    "smol-toml": "1.9.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/bun": "^1.4.5",
+    "oxfmt": "0.80.0",
+    "oxlint": "1.95.0",
+    "typescript": "^6"
+  }
+}
