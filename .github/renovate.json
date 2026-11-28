@@ -1,0 +1,15 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended", ":semanticCommits", "group:allNonMajor"],
+  "schedule": ["before 6am on monday"],
+  "git-submodules": { "enabled": true },
+  "packageRules": [
+    {
+      "description": "The theme catalog: ship new themes in the gallery as soon as they're merged",
+      "matchManagers": ["git-submodules"],
+      "schedule": ["at any time"],
+      "automerge": true,
+      "commitMessageTopic": "theme catalog"
+    }
+  ]
+}
