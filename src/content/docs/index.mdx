@@ -40,6 +40,12 @@ import ThemeSwitcher from "../../components/theme-switcher.astro"
 ## Install
 
 ```sh
+brew install satisfies-labs/tap/tuiaux
+```
+
+Or download the binary:
+
+```sh
 curl -fsSL https://github.com/satisfies-labs/tuiaux/releases/latest/download/tuiaux-$(uname -s | tr A-Z a-z)-$(uname -m | sed 's/x86_64/x64/;s/aarch64/arm64/').tar.gz | tar -xz
 ./tuiaux
 ```
